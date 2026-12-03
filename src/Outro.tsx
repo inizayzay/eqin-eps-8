@@ -1,18 +1,20 @@
 import React from 'react';
-import {AbsoluteFill, Audio, staticFile} from 'remotion';
+import {AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
-import {Overlay} from './Overlay';
 import {Scene} from './Scene';
-import {BG} from './theme';
-import {H, W} from './timing';
+import {Overlay} from './Overlay';
+import {FPS, warp} from './timeline';
 
-export const Outro: React.FC = () => (
-  <AbsoluteFill style={{backgroundColor: BG}}>
-    {/* The supplied audio, untouched. */}
-    <Audio src={staticFile('audio.mp3')} />
-    <ThreeCanvas width={W} height={H} camera={{fov: 40, position: [0, 1.2, 6.5], near: 0.1, far: 80}}>
-      <Scene />
-    </ThreeCanvas>
-    <Overlay />
-  </AbsoluteFill>
-);
+export const Outro: React.FC = () => {
+  const frame = useCurrentFrame();
+  const t = frame / FPS;
+  return (
+    <AbsoluteFill style={{background: '#0A0C18'}} durationInFrames={597}>
+      <ThreeCanvas flat width={1080} height={1920} camera={{position: [0, 2.3, 16.5], fov: 36, near: 0.1, far: 140}}>
+        <Scene t={warp(t)} ct={t} />
+      </ThreeCanvas>
+      <Overlay t={t} />
+      <Audio src={staticFile('content.mp3')} />
+    </AbsoluteFill>
+  );
+};

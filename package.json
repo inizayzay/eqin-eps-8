@@ -1,27 +1,24 @@
 {
-  "name": "from-idea-to-impact-outro",
+  "name": "outro-from-idea-to-impact",
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "studio": "remotion studio",
-    "preview": "remotion render Outro out/preview.mp4 --scale=0.5 --crf=28 --gl=angle",
-    "render": "remotion render Outro out/outro.mp4 --codec=h264 --crf=16 --gl=angle",
-    "still": "remotion still Outro out/frame.png --gl=angle --frame=600",
-    "typecheck": "tsc --noEmit"
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Outro out/outro.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p --audio-codec=aac --audio-bitrate=320k",
+    "still": "remotion still src/index.ts Outro out/frame.png --frame=700"
   },
   "dependencies": {
-    "@react-three/fiber": "8.15.19",
-    "@remotion/cli": "4.0.250",
-    "@remotion/google-fonts": "4.0.250",
-    "@remotion/three": "4.0.250",
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
-    "remotion": "4.0.250",
-    "three": "0.160.0"
+    "remotion": "4.0.547",
+    "@remotion/cli": "4.0.547",
+    "@remotion/three": "4.0.547",
+    "three": "0.187.0",
+    "@react-three/fiber": "9.8.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@types/react": "18.3.3",
-    "@types/three": "0.160.0",
-    "typescript": "5.4.5"
+    "@types/three": "0.187.0",
+    "typescript": "^5.5.0",
+    "@types/react": "^19.0.0"
   }
 }
